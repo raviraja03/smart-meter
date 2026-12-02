@@ -13,6 +13,7 @@ const app = express();
 
 const allowedOrigins = [
     "http://localhost:5173",
+    "https://smart-meters.netlify.app",
     ...(process.env.CORS_ORIGINS || "")
         .split(",")
         .map((origin) => origin.trim().replace(/\/$/, ""))
