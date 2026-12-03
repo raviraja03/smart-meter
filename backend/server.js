@@ -11,17 +11,14 @@ const pool = require("./db");
 
 const app = express();
 
-const allowedOrigins = [
-    "http://localhost:5173",
-    "https://smart-meters.netlify.app",
-    ...(process.env.CORS_ORIGINS || "")
-        .split(",")
-        .map((origin) => origin.trim().replace(/\/$/, ""))
-        .filter(Boolean)
-];
-
+// CORS is open to all origins. Auth uses a bearer token (no cookies), so
+// credentials are not sent cross-origin.
 app.use(cors({
-    origin: allowedOrigins
+    origin: true,
+    methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    exposedHeaders: ["Content-Disposition"],
+    maxAge: 86400
 }));
 
 app.use(express.json());
