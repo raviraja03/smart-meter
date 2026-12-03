@@ -5,6 +5,13 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Proxy API calls to the Render backend so the browser stays same-origin (no CORS).
+[[redirects]]
+  from = "/api/*"
+  to = "https://smart-meter-failure-system.onrender.com/api/:splat"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
